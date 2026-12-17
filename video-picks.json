@@ -1,0 +1,50 @@
+{
+  "popular": {
+    "items": [
+      {
+        "id": "c0hO_KVqNxY",
+        "title": "Бог ничего нам не дал?",
+        "published": "2026-12-07T04:23:53+00:00",
+        "views": 52
+      },
+      {
+        "id": "vYPxnQUcXiQ",
+        "title": "Хари-катха исцеляет сердце. Святой избавляет царя от бессонницы",
+        "published": "2026-12-11T04:12:26+00:00",
+        "views": 44
+      },
+      {
+        "id": "nD54KhJ0ROI",
+        "title": "Как Божества появились в этом мире? (Нарада и Нараяна)",
+        "published": "2026-12-06T08:48:34+00:00",
+        "views": 40
+      }
+    ],
+    "updated": 1797485766,
+    "stale": true
+  },
+  "latest": {
+    "items": [
+      {
+        "id": "D727Xq77HNY",
+        "title": "Srimad Bhagawat Katha | Rishikesh |16 - 22 December 2026",
+        "published": "2026-12-16T09:59:05+00:00",
+        "views": 162
+      },
+      {
+        "id": "fh9YH-VwhPU",
+        "title": "श्री आदिबद्री धाम | ब्रजमंडल की पावन भूमि",
+        "published": "2026-12-10T09:59:48+00:00",
+        "views": 620
+      },
+      {
+        "id": "hKjy0Ug3lnc",
+        "title": "Yasomati Nandan Brajvar Nagar",
+        "published": "2026-12-06T08:40:20+00:00",
+        "views": 437
+      }
+    ],
+    "updated": 1797485766,
+    "stale": true
+  }
+}

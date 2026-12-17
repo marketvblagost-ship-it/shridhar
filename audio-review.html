@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru" data-art="syama">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка аудиозаписей · Гуру — моя жизнь</title>
+<link rel="icon" href="assets/lotus.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<style>
+body{padding:5vh 0}
+main{width:min(90vw,780px);margin:0 auto}
+header{text-align:center}
+h1{font-size:clamp(39px,5.25vw,59px);margin:12px auto}
+h2{font-size:33px;margin-bottom:12px}
+p{margin:12px auto;max-width:62ch}
+header p{font-size:15px}
+section{margin:38px auto 28px}
+form{padding-block:26px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+label{display:block;color:var(--accent);font-size:14px;font-weight:650;margin-block:14px}
+input{display:block;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);padding:10px;font-size:16px}
+button{color:white;border-radius:30px;background:var(--deep);padding:12px 21px;font-weight:600}
+button:disabled{opacity:.6}
+#return{display:block;text-align:center;border-top:1px solid var(--line);padding-top:25px}
+#return a{color:var(--accent);font-weight:700;text-decoration:underline}
+#message{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span class="gem lotus"></span>
+<h1>Проверка аудиозаписей</h1>
+<p>Здесь собраны новые файлы из папки Гурудева на Яндекс Диске. Проверьте автора, название и дату беседы перед добавлением. Если дата неизвестна, оставьте поле пустым.</p>
+<p id="message" role="status">Проверяем список…</p>
+</header>
+<section><h2>Ожидают проверки</h2><div id="pending"></div></section>
+<div id="return"><a href="syamarani.html#audio">Перейти в аудиотеку</a></div>
+</main>
+<script>
+const list=document.querySelector('#pending'),msg=document.querySelector('#message');
+function formFor(item){
+ const form=document.createElement('form');
+ form.innerHTML='<strong></strong><label>Название на сайте<input name="title" type="text" required maxlength="150"></label><label>Дата беседы<input name="date" type="date"></label><button>Добавить в локальную аудиотеку</button><p role="status"></p>';
+ form.querySelector('strong').textContent=item.file;
+ form.elements.namedItem('title').value=item.file.replace(/\.[^.]+$/,'').slice(0,150);
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const button=form.querySelector('button');button.disabled=true;
+  const entry={id:item.id,title:form.elements.namedItem('title').value.trim(),date:form.elements.namedItem('date').value};
+  try{
+   const r=await fetch('api/audio/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(entry)});
+   if(!r.ok||!(await r.json()).ok)throw Error('save');
+   form.remove();msg.textContent='Добавлено в локальную аудиотеку · '+entry.title;
+   if(!list.children.length)list.textContent='Новых записей для проверки нет.';
+  }catch{form.querySelector('p').textContent='Не удалось подтвердить добавление. Обновите список перед повторной проверкой.'}
+ };
+ return form;
+}
+async function refresh(){
+ try{
+  const {items,checked,unavailable}=await fetch('api/audio/review',{cache:'no-store'}).then(r=>r.json());
+  if(unavailable)throw Error('offline');
+  if(!checked){setTimeout(refresh,4000);return}
+  msg.textContent='Последняя проверка · '+new Date(checked*1000).toLocaleString('ru-RU');
+  list.replaceChildren(...items.map(formFor));
+  if(!items.length)list.textContent='Новых записей для проверки нет.';
+ }catch{msg.textContent='Диск недоступен. Проверьте, запущен ли локальный сервер, и обновите страницу.'}
+}
+refresh();
+</script></body></html>
