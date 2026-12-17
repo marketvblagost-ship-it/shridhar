@@ -1,0 +1,53 @@
+name: Refresh public calendar and videos
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: shridhar-public-feeds
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/refresh_feeds.py
+            /audio_bridge.py
+            /recordings.js
+            /calendar_server.py
+            /calendar-places.js
+            /calendar-static.js
+            /video_bridge.py
+            /video-picks.json
+      - name: Fetch and validate public sources
+        run: python3 -B .github/refresh_feeds.py
+      - name: Publish changes to Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- calendar-static.js video-picks.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update public calendar and video selections'
+            git push origin HEAD:main
+          fi
+          # Push with GITHUB_TOKEN does not itself trigger branch-based Pages.
+          # Compare the live build, so a failed request is retried next time.
+          state=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest")
+          status=$(jq -r '.status' <<< "$state")
+          built=$(jq -r '.commit' <<< "$state")
+          if [[ "$status" != building && "$status" != queued && ( "$built" != "$(git rev-parse HEAD)" || "$status" == errored ) ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
