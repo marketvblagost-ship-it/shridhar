@@ -314,9 +314,9 @@
     if (fetching || document.hidden) return;
     fetching = true;
     clearTimeout(timer);
-    let wait = 60000;
+    let wait = staticFeeds ? 30 * 60 * 1000 : 60000;
     try {
-      const response = await fetch('api/videos', {cache:'no-store'});
+      const response = await fetch(staticFeeds ? 'video-picks.json' : 'api/videos', {cache:'no-store'});
       if (!response.ok) throw Error('catalog');
       const data = await response.json();
       display(data);
@@ -327,7 +327,7 @@
       timer = setTimeout(refresh, wait);
     }
   }
-  if (online) {
+  if (online && shelves.length) {
     refresh();
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) refresh();

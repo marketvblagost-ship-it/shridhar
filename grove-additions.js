@@ -197,7 +197,7 @@
     if(startedId!==id||audio.error){
       startedId=id;
       loaded=false;
-      audio.src='api/audio/'+id;
+      audio.src=staticFeeds ? 'audio/'+id+'.m4a' : 'api/audio/'+id;
     }
     audio.defaultPlaybackRate=Number(speed.value);
     audio.playbackRate=Number(speed.value);
@@ -307,6 +307,7 @@
       by('archive-notice').textContent=data.unavailable?'Сейчас виден сохранённый список. Обновление временно недоступно.':'';
     }catch{by('archive-notice').textContent='Список сохранён. Для прослушивания нужен локальный сервер сайта.'}
   }
+  if(staticFeeds)return;
   if(online){refresh();setInterval(refresh,3600000)}
   else by('archive-notice').textContent='Для прослушивания запустите сайт через open-calendar.cmd.';
 })();

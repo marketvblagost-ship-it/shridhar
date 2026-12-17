@@ -2,6 +2,8 @@
 const one = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const art = document.documentElement.dataset.art;
+// GitHub Pages serves the approved recordings and refreshed feeds as static files.
+const staticFeeds = location.hostname.endsWith('.github.io');
 const fold = txt => txt.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9]+/g,' ').trim();
 const matches = (txt, query) => fold(query).split(' ').every(word=>fold(txt).includes(word));
 const menu = one('#menu'), menuBtn = one('.menuBtn');

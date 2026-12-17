@@ -17,7 +17,7 @@
     return snapshot;
   }
   const dataKey = 'guru.vcalendar.city';
-  const supported = location.protocol === 'https:' || location.protocol === 'http:';
+  const supported = !staticFeeds && /^https?:$/.test(location.protocol);
   const getPlace = slug => places.find(place => place.slug === slug);
   const timeZone = zone => ({'Asia/Calcutta':'Asia/Kolkata','Europe/Kiev':'Europe/Kyiv'}[zone] || zone);
   const zone = timeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
@@ -126,7 +126,7 @@
       list.append(entry);
     }
     if(!days.size) list.textContent=missing?'Не удалось получить события для этого города. Откройте календарь по ссылке ниже.':'Ближайшие даты смотрите в календаре города.';
-    by('status').textContent=missing?'Часть дат недоступна':offline?'Сохранено '+pretty(archive.saved,{dateStyle:'short'}):'Местное время';
+    by('status').textContent=missing?'Часть дат недоступна':offline?'Сохранено '+pretty(archive.checked?.[current.slug] || archive.saved,{dateStyle:'short'}):'Местное время';
     const month=(rows[0]?.[0] || day).slice(0,7);
     by('source').href=source(current,month);
   }
@@ -272,6 +272,7 @@
   }
   function refresh(){
     if(!document.hidden && (activeDate!==localDay(current) || Date.now()-lastCheck>6*3600000)){
+      if(staticFeeds){archive={};snapshot=null}
       show(current,by('location').textContent);
     }
   }

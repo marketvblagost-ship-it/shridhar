@@ -5,7 +5,7 @@
         "id": "c0hO_KVqNxY",
         "title": "Бог ничего нам не дал?",
         "published": "2026-12-07T04:23:53+00:00",
-        "views": 52
+        "views": 54
       },
       {
         "id": "vYPxnQUcXiQ",
@@ -20,8 +20,8 @@
         "views": 40
       }
     ],
-    "updated": 1797485766,
-    "stale": true
+    "updated": 1797502831,
+    "stale": false
   },
   "latest": {
     "items": [
@@ -29,22 +29,22 @@
         "id": "D727Xq77HNY",
         "title": "Srimad Bhagawat Katha | Rishikesh |16 - 22 December 2026",
         "published": "2026-12-16T09:59:05+00:00",
-        "views": 162
+        "views": 186
       },
       {
         "id": "fh9YH-VwhPU",
         "title": "श्री आदिबद्री धाम | ब्रजमंडल की पावन भूमि",
         "published": "2026-12-10T09:59:48+00:00",
-        "views": 620
+        "views": 621
       },
       {
         "id": "hKjy0Ug3lnc",
         "title": "Yasomati Nandan Brajvar Nagar",
         "published": "2026-12-06T08:40:20+00:00",
-        "views": 437
+        "views": 438
       }
     ],
-    "updated": 1797485766,
-    "stale": true
+    "updated": 1797502831,
+    "stale": false
   }
 }
