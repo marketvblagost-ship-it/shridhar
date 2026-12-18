@@ -6,6 +6,68 @@
   const poster = document.querySelector('#happiness .film-poster');
   const stage = player.querySelector('.player-window');
   const notice = player.querySelector('.player-note');
+  // Keep the live iframe in the same container when changing viewing modes.
+  const screen = document.createElement('div');
+  screen.className = 'player-screen';
+  const bar = player.querySelector('.player-bar');
+  bar.before(screen);
+  screen.append(bar, stage, notice);
+  const expand = document.createElement('button');
+  expand.type = 'button';
+  expand.className = 'player-expand';
+  bar.querySelector('.player-exit').before(expand);
+  let windowMode = false;
+  let lockedLandscape = false;
+  function updateScreen() {
+    const native = document.fullscreenElement === screen;
+    const expanded = windowMode || native;
+    if (!native && lockedLandscape) {
+      lockedLandscape = false;
+      window.screen.orientation.unlock();
+    }
+    screen.classList.toggle('is-expanded', expanded);
+    player.classList.toggle('window-expanded', windowMode);
+    expand.textContent = expanded ? 'Свернуть' : 'На весь экран';
+    expand.setAttribute('aria-pressed', String(expanded));
+  }
+  function restoreScreen() {
+    windowMode = false;
+    if (document.fullscreenElement === screen) document.exitFullscreen().catch(updateScreen);
+    updateScreen();
+  }
+  expand.addEventListener('click', async () => {
+    if (windowMode || document.fullscreenElement === screen) {
+      restoreScreen();
+      return;
+    }
+    if (document.fullscreenEnabled && screen.requestFullscreen) {
+      try {
+        await screen.requestFullscreen();
+        const orientation = window.screen.orientation;
+        if (orientation?.lock && matchMedia('(pointer:coarse) and (orientation:portrait)').matches) {
+          try {
+            await orientation.lock('landscape');
+            lockedLandscape = true;
+            updateScreen();
+          } catch { /* The phone can still be turned manually. */ }
+        }
+        return;
+      }
+      catch { /* Some embedded browsers only allow expansion inside their own window. */ }
+    }
+    if (player.hidden || (!inline && !player.open)) return;
+    windowMode = true;
+    updateScreen();
+  });
+  document.addEventListener('fullscreenchange', updateScreen);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && windowMode) {
+      event.preventDefault();
+      restoreScreen();
+      expand.focus({preventScroll:true});
+    }
+  });
+  updateScreen();
   const shelves = [...document.querySelectorAll('[data-selection]')];
   // The channel's public playlist is out of sequence. Use the displayed order.
   const chapters = [...document.querySelectorAll('#happiness .chapter[data-youtube]')];
@@ -19,7 +81,7 @@
   });
   const quantities = new Intl.PluralRules('ru');
   const count = new Intl.NumberFormat('ru-RU');
-  let slow, vkSize, timer, fetching = false, deferred = null;
+  let slow, timer, fetching = false, deferred = null;
 
   // Keep the approved Russian captions and verified durations for known clips.
   for (const card of document.querySelectorAll('.film[data-youtube]')) {
@@ -41,8 +103,8 @@
   }
 
   function clearPlayer() {
+    restoreScreen();
     clearTimeout(slow);
-    vkSize?.disconnect();
     stage.replaceChildren();
     showMessage('');
     intermission.hidden = true;
@@ -81,52 +143,20 @@
     addAction('Переключить на ' + other, () => openRecording(button, !useVK));
   }
 
-  // Public post widgets come from dev.vk.ru/ru/widgets/post. Load VK only on demand.
-  let vkScript;
-  let widgetNumber = 0;
-  function loadVK() {
-    if (window.VK?.Widgets?.Post) return Promise.resolve();
-    if (!vkScript) {
-      vkScript = new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = 'https://vk.ru/js/api/openapi.js?168';
-        script.charset = 'windows-1251';
-        script.referrerPolicy = 'strict-origin-when-cross-origin';
-        const fail = () => { script.remove(); reject(); };
-        const timeout = setTimeout(fail, 15000);
-        script.onload = () => {
-          clearTimeout(timeout);
-          if (window.VK?.Widgets?.Post) resolve();
-          else fail();
-        };
-        script.onerror = () => { clearTimeout(timeout); fail(); };
-        document.head.append(script);
-      }).catch(() => {
-        vkScript = null;
-        throw new Error('VK widget unavailable');
-      });
-    }
-    return vkScript;
-  }
-
-  // Warm up the shared script on intent, without mounting any of the six players.
-  if (online) {
-    const prepareVK = () => loadVK().catch(() => {});
-    for (const control of document.querySelectorAll('#happiness .film-poster, #happiness .chapters')) {
-      control.addEventListener('pointerenter', prepareVK, {once:true});
-      control.addEventListener('focusin', prepareVK, {once:true});
-    }
-  }
-
-  async function showVKPost(button) {
-    const {post, widget} = button.dataset;
-    const mount = document.createElement('div');
-    mount.className = 'vk-post';
-    mount.id = 'vk_post_-113043756_' + post + '_' + (++widgetNumber);
-    stage.replaceChildren(mount);
-    showMessage('Загружаем видео ВКонтакте…');
+  function showVKPost(button) {
+    // The VK post opens its video overlay in its host document. Keep that
+    // document inside the player so the site controls stay accessible.
+    const frame = document.createElement('iframe');
+    frame.className = 'vk-view';
+    frame.title = button.querySelector('h3').textContent + ' · VK Видео';
+    frame.allow = "encrypted-media; picture-in-picture; fullscreen 'self' https://vk.ru https://vk.com https://vkvideo.ru";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.dataset.post = button.dataset.post;
+    frame.dataset.widget = button.dataset.widget;
+    frame.src = 'vk-player.html';
     const fail = () => {
-      if (!mount.isConnected) return;
+      if (!frame.isConnected) return;
       clearTimeout(slow);
       showMessage(button === intro
         ? 'ВК долго не отвечает. Попробуйте ещё раз или откройте эту страницу в обычном браузере.'
@@ -137,24 +167,15 @@
       retry.addEventListener('click', () => openRecording(button, true));
       notice.append(' ', retry);
     };
-    slow = setTimeout(fail, 12000);
-    try {
-      await loadVK();
-      if (!mount.isConnected) return;
-      // Iframes also fire load on errors. VK expands the initial short frame
-      // once it has rendered the post. This doesn't signal media playback.
-      vkSize = new ResizeObserver(() => {
-        if (!mount.isConnected) return;
-        const frame = mount.querySelector('iframe');
-        if (!frame || frame.clientHeight < 180) return;
-        frame.title = button.querySelector('h3').textContent + ' · VK Видео';
-        clearTimeout(slow);
-        vkSize.disconnect();
-        showMessage('');
-      });
-      vkSize.observe(mount);
-      window.VK.Widgets.Post(mount.id, -113043756, Number(post), widget);
-    } catch { fail(); }
+    frame.addEventListener('vk-ready', () => {
+      if (!frame.isConnected) return;
+      clearTimeout(slow);
+      showMessage('');
+    });
+    frame.addEventListener('vk-unavailable', fail, {once:true});
+    showMessage('Загружаем видео ВКонтакте…');
+    slow = setTimeout(fail, 15000);
+    stage.replaceChildren(frame);
   }
 
   function openRecording(button, useVK = Boolean(button.dataset.vk)) {

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>VK Видео · Гуру — моя жизнь</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080e0b}
+#post{width:100%;background:#fff}iframe{display:block;border:0;max-width:100%}
+</style>
+</head>
+<body>
+<div id="post"></div>
+<script>
+(() => {
+  const host = window.frameElement;
+  if (!host) return;
+  const {post, widget} = host.dataset;
+  if (!/^\d+$/.test(post) || !/^[\w-]+$/.test(widget)) return;
+  const mount = document.getElementById('post');
+  const notify = type => host.dispatchEvent(new Event(type));
+  let ready = false;
+  new ResizeObserver(() => {
+    const height = mount.querySelector('iframe')?.clientHeight || 0;
+    if (height < 180) return;
+    host.style.setProperty('--vk-post-height', height + 'px');
+    if (!ready) { ready = true; notify('vk-ready'); }
+  }).observe(mount);
+  // The SDK inserts the video viewer as another iframe directly in the body.
+  // The host's own fullscreen button also works if a provider frame does not
+  // expose that control. Never reload the provider when changing the layout.
+  function updateFrames() {
+    for (const frame of document.querySelectorAll('iframe')) {
+      if (!frame.allowFullscreen) frame.allowFullscreen = true;
+    }
+    host.classList.toggle('is-watching', [...document.querySelectorAll('body > iframe')]
+      .some(frame => getComputedStyle(frame).position === 'fixed' && frame.getClientRects().length));
+  }
+  new MutationObserver(updateFrames).observe(document.body, {
+    childList:true, subtree:true, attributes:true, attributeFilter:['style','class','src','hidden']
+  });
+  const sdk = document.createElement('script');
+  sdk.src = 'https://vk.ru/js/api/openapi.js?168';
+  sdk.charset = 'windows-1251';
+  sdk.referrerPolicy = 'strict-origin-when-cross-origin';
+  sdk.onload = () => {
+    try { window.VK.Widgets.Post(mount.id, -113043756, Number(post), widget); updateFrames(); }
+    catch { notify('vk-unavailable'); }
+  };
+  sdk.onerror = () => notify('vk-unavailable');
+  document.head.append(sdk);
+})();
+</script>
+</body>
+</html>
