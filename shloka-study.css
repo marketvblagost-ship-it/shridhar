@@ -188,3 +188,6 @@
   .sh-study *, .sh-study *::after { animation: none !important; transition: none !important; }
   .sh-study-start::after, .sh-study-play::after { display: none; }
 }
+
+.sh-study .sh-study-sanskrit { font-style: italic; }
+.sh-study .sh-study-meaning { font-family: Georgia, serif; font-style: italic; font-weight: 400; }

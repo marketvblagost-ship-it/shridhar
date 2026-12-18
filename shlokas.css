@@ -31,14 +31,14 @@ mark{background:#ffde8e;color:#25382b}
   color:#183a2e;background:#fffaf0;border:1px solid #b4965f;border-radius:.72rem;
   font:inherit;padding:.65rem .66rem;min-width:0;
 }
-#shloka-list{max-block-size:none}
+#shloka-list{max-block-size:none;overflow:visible;overscroll-behavior:auto}
 .verse-reading{
   margin-inline:auto;max-width:780px;background:#fffaed;border:1px solid #bf9b57;
   border-radius:36px 12px;padding:clamp(20px,5.7vw,65px);box-shadow:0 10px 24px #57401918;
 }
 .verse-reading h1{font-size:clamp(35px,5.3vw,58px)}
 .verse-text p{font:400 18px/1.72 Georgia,serif;white-space:pre-line;overflow-wrap:anywhere;margin:1.2em 0}
-.verse-source,.verse-related,@media(max-width:720px){
+@media(max-width:720px){
   .archive-filters label{flex-basis:8rem}
   .archive-paper{padding-inline:max(20px,6vw)}
 }
@@ -54,3 +54,12 @@ mark{background:#ffde8e;color:#25382b}
 .source,.featured-verse{text-decoration:underline;text-underline-offset:.2em;color:#683c1d}
 .verse-media{gap:.65rem}
 .verse-media audio{display:block}
+
+/* Keep the verse, its translation and the edition details visually distinct. */
+.verse-part + .verse-part{border-top:1px solid #ba925145;padding-top:1rem;margin-top:1.75rem}
+.verse-text .verse-original{font-weight:700;font-style:italic;margin:1.45rem 0 0}
+.verse-text .verse-translation{font-weight:400;font-style:italic;margin:.95rem 0 0}
+.verse-text .verse-citation,.verse-text .verse-note{font:400 .875rem/1.55 var(--sans,system-ui,sans-serif);color:#516552;margin:.9rem 0 0}
+.verse-citation a{color:#683c1d;text-decoration:underline;text-underline-offset:.2em}
+.verse-caption{font:700 .88rem/1.5 var(--sans,system-ui,sans-serif);margin:1rem 0 .3rem}
+.verse-text .verse-gloss{font-size:1rem;margin:.25rem 0 0}
