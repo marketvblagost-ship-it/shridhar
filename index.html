@@ -22,6 +22,8 @@
 <script defer src="calendar-places.js"></script>
 <script defer src="calendar.js?pages=1"></script>
 <script defer src="dawn.js"></script>
+<link rel="stylesheet" href="shloka-study.css">
+<script defer src="shloka-study.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs" width="0" height="0"><defs>
@@ -77,6 +79,76 @@
    <a href="#audio"><span class="gem drum"></span><span>Аудиобеседы</span></a>
    <a href="#tours"><span class="gem beads"></span><span>Туры Гурудева</span></a>
   </nav>
+  <section class="section core sh-study" id="shloka-study" aria-labelledby="sh-study-title">
+   <div class="sh-study-backdrop" aria-hidden="true"></div>
+   <div class="sh-study-head">
+    <span class="gem book" aria-hidden="true"></span>
+    <h2 class="heading" id="sh-study-title"><svg class="icon leaf" aria-hidden="true"><use href="#i-leaf"/></svg><span>Учим шлоки с Гурудевом</span><svg class="icon leaf" aria-hidden="true"><use href="#i-leaf"/></svg></h2>
+    <p>Слушайте, повторяйте и погружайтесь в смысл священных писаний.</p>
+   </div>
+   <div class="sh-study-list">
+    <div class="sh-study-item" data-card="1Cl8jegUbNdS119IBTdciy98F_IbJ45pe" data-daily>
+     <div class="sh-study-card">
+      <button class="sh-study-start" type="button" aria-label="Слушать «Гураве гаурачандрайа»" hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <a class="sh-study-open" href="shlokas/1Cl8jegUbNdS119IBTdciy98F_IbJ45pe.html">
+       <span class="sh-study-copy"><span class="sh-study-badge">Шлока дня</span><strong>Гураве гаурачандрайа</strong><span class="sh-study-lead">Поклоны Гуру, Радхе и Кришне</span><small hidden></small></span>
+       <span class="sh-study-chevron" aria-hidden="true"></span>
+      </a>
+     </div>
+    </div>
+    <div class="sh-study-item" data-card="1vyUA6T3v9i0o6vW3YCx_UPigoTdjmI-rwFS6ntPyGgA">
+     <div class="sh-study-card">
+      <button class="sh-study-start" type="button" aria-label="Слушать «Патрам пушпам пхалам тойам»" hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <a class="sh-study-open" href="shlokas/1vyUA6T3v9i0o6vW3YCx_UPigoTdjmI-rwFS6ntPyGgA.html">
+       <span class="sh-study-copy"><strong>Патрам пушпам пхалам тойам</strong><span class="sh-study-lead">Подношение Кришне с любовью</span><small>Бхагавад-гита, 9.26</small></span>
+       <span class="sh-study-chevron" aria-hidden="true"></span>
+      </a>
+     </div>
+    </div>
+    <div class="sh-study-item" data-card="1rQRs5Wpd9PX6KeGXn0rxby8i8Zgq8R5FHU-dDJF-oAw">
+     <div class="sh-study-card">
+      <button class="sh-study-start" type="button" aria-label="Слушать «Чанчалам хи манах кришна»" hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <a class="sh-study-open" href="shlokas/1rQRs5Wpd9PX6KeGXn0rxby8i8Zgq8R5FHU-dDJF-oAw.html">
+       <span class="sh-study-copy"><strong>Чанчалам хи манах кришна</strong><span class="sh-study-lead">О природе беспокойного ума</span><small>Бхагавад-гита, 6.34</small></span>
+       <span class="sh-study-chevron" aria-hidden="true"></span>
+      </a>
+     </div>
+    </div>
+   </div>
+   <div class="sh-study-reader" id="sh-study-reader" role="region" aria-labelledby="sh-study-verse-name" hidden>
+    <div class="sh-study-reader-head">
+     <h3 id="sh-study-verse-name"></h3>
+     <button class="sh-study-close" type="button" aria-label="Свернуть шлоку">×</button>
+    </div>
+    <div class="sh-study-player">
+     <div class="sh-study-player-title"><strong>Слушать произношение Гурудева</strong><span class="sh-study-playing" aria-hidden="true"><i></i><i></i><i></i></span></div>
+     <audio preload="none"></audio>
+     <div class="sh-study-controls">
+      <button class="sh-study-play" type="button" aria-label="Воспроизвести"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <label class="sh-study-timeline">
+       <input type="range" min="0" max="0" step="0.05" value="0" aria-label="Позиция записи" disabled>
+       <span><span class="sh-study-time">0:00</span><span class="sh-study-duration">–:–</span></span>
+      </label>
+      <button class="sh-study-loop" type="button" aria-pressed="false">Повтор</button>
+      <button class="sh-study-speed" type="button" aria-label="Скорость воспроизведения 1×">1×</button>
+     </div>
+     <p class="sh-study-audio-status" role="status" hidden></p>
+    </div>
+    <p class="sh-study-status" role="status" hidden></p>
+    <div class="sh-study-reading" hidden>
+     <p class="sh-study-sanskrit"></p>
+     <h4>Перевод</h4>
+     <p class="sh-study-meaning"></p>
+     <details>
+      <summary>Пословный перевод</summary>
+      <dl class="sh-study-words"></dl>
+     </details>
+    </div>
+    <div class="sh-study-reference"><span></span><a class="sh-study-link" href="shlokas.html">Открыть шлоку полностью <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+   </div>
+   <div class="sh-study-foot"><a class="sh-study-link" href="shlokas.html">Перейти ко всем шлокам <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+   <script id="sh-study-index" type="application/json">[{"key":"1Cl8jegUbNdS119IBTdciy98F_IbJ45pe","title":"Гураве гаурачандрайа","lead":"Поклоны Гуру, Радхе и Кришне","ref":"","page":"shlokas/1Cl8jegUbNdS119IBTdciy98F_IbJ45pe.html","audio":"shloka-audio/10xQNjN7AjUNpKHYdg_R2Ab6w2mi1r0Af.mp3"},{"key":"1vyUA6T3v9i0o6vW3YCx_UPigoTdjmI-rwFS6ntPyGgA","title":"Патрам пушпам пхалам тойам","lead":"Подношение Кришне с любовью","ref":"Бхагавад-гита, 9.26","page":"shlokas/1vyUA6T3v9i0o6vW3YCx_UPigoTdjmI-rwFS6ntPyGgA.html","audio":"shloka-audio/1DMhY3FayXWeEv5CJqqY7U08a21y_Xyei.mp3"},{"key":"1rQRs5Wpd9PX6KeGXn0rxby8i8Zgq8R5FHU-dDJF-oAw","title":"Чанчалам хи манах кришна","lead":"О природе беспокойного ума","ref":"Бхагавад-гита, 6.34","page":"shlokas/1rQRs5Wpd9PX6KeGXn0rxby8i8Zgq8R5FHU-dDJF-oAw.html","audio":"shloka-audio/1wevnTLsLwxPVX9zI-_PG9_NMDWmPMPDA.mp3"},{"key":"1d99XwjenJGlmNtUpUQUv52-MUxuBvb28Fg42YdLVupM","title":"Ананйаш чинтайанто мам","lead":"О заботе Кришны о преданных","ref":"Бхагавад-гита, 9.22","page":"shlokas/1d99XwjenJGlmNtUpUQUv52-MUxuBvb28Fg42YdLVupM.html","audio":"shloka-audio/15amJlNTcnX-F8G732Y4EFZMq3A8n3oHo.mp3"},{"key":"1IsiPZu8ti5xInZQW0Bj6q6aOV8DuXrBK","title":"Этан нирвидйамананам","lead":"О повторении Святого Имени","ref":"Шримад-Бхагаватам, 2.1.11","page":"shlokas/1IsiPZu8ti5xInZQW0Bj6q6aOV8DuXrBK.html","audio":"shloka-audio/1yl4ZYELBLAO9oeWQ3TIkstSBadpjMHS6.mp3"},{"key":"1EzDwthtVScsWDSq7GVpktVN1CZIs9eN7","title":"Джнане прайасам удапасйа","lead":"О смиренном слушании","ref":"Шримад-Бхагаватам, 10.14.3","page":"shlokas/1EzDwthtVScsWDSq7GVpktVN1CZIs9eN7.html","audio":"shloka-audio/1C09-nA8Y-Tvh82Jr-qmysRxFnqE0EK15.mp3"},{"key":"1LtGft_hW6Gv-tPV8IAeOpvhGSgdvOS0j","title":"Санкетйам парихасйам ва","lead":"О силе Святого Имени","ref":"Шримад-Бхагаватам, 6.2.14","page":"shlokas/1LtGft_hW6Gv-tPV8IAeOpvhGSgdvOS0j.html","audio":"shloka-audio/1bJMvZn8PulYJ2imHc_A0EyYkCw6m9tVM.mp3"}]</script>
+  </section>
   <section id="calendar" class="section core vc" aria-labelledby="calendar-title">
    <h2 class="heading" id="calendar-title"><svg class="icon leaf" aria-hidden="true"><use href="#i-leaf"/></svg><span>Вайшнавский календарь</span><svg class="icon leaf" aria-hidden="true"><use href="#i-leaf"/></svg></h2>
    <div class="vc-tools">
