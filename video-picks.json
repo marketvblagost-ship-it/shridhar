@@ -26,25 +26,25 @@
   "latest": {
     "items": [
       {
+        "id": "sAvTLYDT-T8",
+        "title": "संपूर्ण गीता की सार | 15 मिनट मैं | श्रील भक्ति वेदांत श्रीधर गोस्वामी महाराज",
+        "published": "2026-12-19T07:38:03+00:00",
+        "views": 178
+      },
+      {
         "id": "D727Xq77HNY",
         "title": "Srimad Bhagawat Katha | Rishikesh |16 - 22 December 2026",
         "published": "2026-12-16T09:59:05+00:00",
-        "views": 248
+        "views": 266
       },
       {
         "id": "fh9YH-VwhPU",
         "title": "श्री आदिबद्री धाम | ब्रजमंडल की पावन भूमि",
         "published": "2026-12-10T09:59:48+00:00",
-        "views": 632
-      },
-      {
-        "id": "hKjy0Ug3lnc",
-        "title": "Yasomati Nandan Brajvar Nagar",
-        "published": "2026-12-06T08:40:20+00:00",
-        "views": 445
+        "views": 635
       }
     ],
-    "updated": 1797597267,
+    "updated": 1797685932,
     "stale": false
   }
 }
