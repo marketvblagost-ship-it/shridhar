@@ -143,41 +143,6 @@
     addAction('Переключить на ' + other, () => openRecording(button, !useVK));
   }
 
-  function showVKPost(button) {
-    // The VK post opens its video overlay in its host document. Keep that
-    // document inside the player so the site controls stay accessible.
-    const frame = document.createElement('iframe');
-    frame.className = 'vk-view';
-    frame.title = button.querySelector('h3').textContent + ' · VK Видео';
-    frame.allow = "encrypted-media; picture-in-picture; fullscreen 'self' https://vk.ru https://vk.com https://vkvideo.ru";
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.dataset.post = button.dataset.post;
-    frame.dataset.widget = button.dataset.widget;
-    frame.src = 'vk-player.html';
-    const fail = () => {
-      if (!frame.isConnected) return;
-      clearTimeout(slow);
-      showMessage(button === intro
-        ? 'ВК долго не отвечает. Попробуйте ещё раз или откройте эту страницу в обычном браузере.'
-        : 'ВК долго не отвечает. Попробуйте ещё раз или выберите YouTube ниже.');
-      const retry = document.createElement('button');
-      retry.type = 'button';
-      retry.textContent = 'Повторить';
-      retry.addEventListener('click', () => openRecording(button, true));
-      notice.append(' ', retry);
-    };
-    frame.addEventListener('vk-ready', () => {
-      if (!frame.isConnected) return;
-      clearTimeout(slow);
-      showMessage('');
-    });
-    frame.addEventListener('vk-unavailable', fail, {once:true});
-    showMessage('Загружаем видео ВКонтакте…');
-    slow = setTimeout(fail, 15000);
-    stage.replaceChildren(frame);
-  }
-
   function openRecording(button, useVK = Boolean(button.dataset.vk)) {
     const id = button.dataset.youtube;
     const vk = button.dataset.vk;
@@ -213,22 +178,35 @@
       showMessage('Для просмотра запустите сайт через open-calendar.cmd.');
       return;
     }
+    // Embed the video itself so resizing the stage also resizes the VK player.
+    let url;
     if (useVK) {
-      showVKPost(button);
-      return;
+      const [owner, video] = vk.split('_');
+      url = new URL('https://vkvideo.ru/video_ext.php');
+      url.search = new URLSearchParams({oid:owner, id:video, hd:'2', autoplay:'0'});
+    } else {
+      url = new URL('https://www.youtube-nocookie.com/embed/' + (queue.length > 1 ? 'videoseries' : id));
+      url.search = new URLSearchParams({autoplay:'0', playsinline:'1', rel:'0', hl:'ru', origin:location.origin});
+      if (queue.length > 1) url.searchParams.set('playlist', queue.join(','));
     }
-    const url = new URL('https://www.youtube-nocookie.com/embed/' + (queue.length > 1 ? 'videoseries' : id));
-    url.search = new URLSearchParams({autoplay:'0', playsinline:'1', rel:'0', hl:'ru', origin:location.origin});
-    if (queue.length > 1) url.searchParams.set('playlist', queue.join(','));
     const frame = document.createElement('iframe');
-    frame.title = title;
+    if (useVK) frame.className = 'vk-video';
+    frame.title = useVK ? title + ' · VK Видео' : title;
     frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.src = url.href;
     showMessage('Загружаем плеер…');
     const fail = () => {
-      if (frame.isConnected) showMessage('Плеер не загрузился. Проверьте подключение и откройте запись ещё раз.');
+      if (!frame.isConnected) return;
+      clearTimeout(slow);
+      if (!useVK) return showMessage('Плеер не загрузился. Проверьте подключение и откройте запись ещё раз.');
+      showMessage('Плеер ВК не загрузился. Проверьте подключение.');
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = 'Повторить';
+      retry.addEventListener('click', () => openRecording(button, useVK));
+      notice.append(' ', retry);
     };
     slow = setTimeout(fail, 18000);
     frame.addEventListener('load', () => {
